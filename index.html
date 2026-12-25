@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="博客描述" />
+  <meta name="keywords" content="关键词1,关键词2" />
+  <meta name="author" content="你的名字" />
+  <title>你的博客名称</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f8;
+      --bg-card: #ffffff;
+      --text-main: #3b434b;
+      --text-muted: #858585;
+      --banner-bg: #2a78a3;
+      --banner-bg-2: #1f648a;
+      --accent: #49b1f5;
+      --accent-hover: #2d95da;
+      --border: #eaecef;
+      --shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+      --radius: 8px;
+      --nav-text: #ffffff;
+      --nav-bg-scrolled: rgba(255, 255, 255, 0.92);
+      --nav-text-scrolled: #3b434b;
+      --code-bg: #f6f8fa;
+    }
+
+    body.dark-mode {
+      --bg-page: #121212;
+      --bg-card: #1d1e22;
+      --text-main: #e2e6eb;
+      --text-muted: #9aa0a6;
+      --banner-bg: #173d54;
+      --banner-bg-2: #0f2a3a;
+      --border: #2c2f36;
+      --shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+      --nav-bg-scrolled: rgba(24, 25, 28, 0.92);
+      --nav-text-scrolled: #e2e6eb;
+      --code-bg: #262930;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+      color: var(--nav-text);
+      transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .navbar.scrolled {
+      background-color: var(--nav-bg-scrolled);
+      color: var(--nav-text-scrolled);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-brand {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-item a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 2px;
+      position: relative;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-item a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .nav-item a:hover::after,
+    .nav-item a.active::after {
+      width: 100%;
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      display: inline-block;
+      vertical-align: -2px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(160deg, var(--banner-bg) 0%, var(--banner-bg-2) 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px 30px;
+      height: 100vh;
+      min-height: 460px;
+      max-height: 680px;
+      transition: height 0.25s ease;
+    }
+
+    .hero.compact {
+      height: 360px;
+      min-height: 280px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-subtitle {
+      margin-top: 12px;
+      font-size: clamp(15px, 2vw, 20px);
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      cursor: pointer;
+      opacity: 0.85;
+      animation: bounce 2s infinite;
+      background: none;
+      border: none;
+      color: #ffffff;
+      padding: 8px;
+    }
+
+    .scroll-down:hover {
+      opacity: 1;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translate(-50%, 0);
+      }
+      40% {
+        transform: translate(-50%, -8px);
+      }
+      60% {
+        transform: translate(-50%, -4px);
+      }
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .content-area {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sidebar {
+      width: 290px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 28px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+    }
+
+    .post-card {
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .post-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+    }
+
+    .post-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-main);
+      transition: color 0.2s ease;
+    }
+
+    .post-card:hover .post-title {
+      color: var(--accent);
+    }
+
+    .post-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .post-excerpt {
+      font-size: 14.5px;
+      color: var(--text-main);
+      opacity: 0.9;
+    }
+
+    /* Article Detail */
+    .article-body h1 {
+      font-size: 24px;
+      margin: 20px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-body h2 {
+      font-size: 20px;
+      margin: 18px 0 8px;
+    }
+
+    .article-body p {
+      margin: 10px 0;
+    }
+
+    .article-body ul {
+      margin: 10px 0 10px 24px;
+    }
+
+    .article-body li {
+      margin: 4px 0;
+    }
+
+    .article-body pre {
+      background-color: var(--code-bg);
+      padding: 14px 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13.5px;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+    }
+
+    .article-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+      background-color: var(--code-bg);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .article-body pre code {
+      padding: 0;
+      background: transparent;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .back-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Archive / Category / Tag Lists */
+    .section-heading {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .archive-list {
+      list-style: none;
+      border-left: 2px solid var(--accent);
+      padding-left: 20px;
+      margin-left: 8px;
+    }
+
+    .archive-year {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 16px 0 10px;
+      position: relative;
+    }
+
+    .archive-year::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 9px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 3px solid var(--accent);
+    }
+
+    .archive-item {
+      margin: 12px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .archive-item:hover .archive-title {
+      color: var(--accent);
+    }
+
+    .archive-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .empty-tip {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      padding: 16px 0;
+    }
+
+    /* Sidebar Widgets */
+    .profile-card {
+      text-align: center;
+      padding: 26px 22px;
+    }
+
+    .avatar-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 2px solid #75b4d6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-card);
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+
+    .avatar-wrap:hover {
+      transform: rotate(12deg) scale(1.04);
+    }
+
+    .profile-name {
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .profile-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      cursor: pointer;
+      padding: 4px 0;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .stat-item:hover {
+      background-color: var(--code-bg);
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .follow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 36px;
+      border-radius: 4px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .follow-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .widget-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .widget-title .horn {
+      color: #f04848;
+    }
+
+    .announcement-text {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .recent-item {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      cursor: pointer;
+    }
+
+    .recent-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .recent-title {
+      font-size: 14px;
+      color: var(--text-main);
+      transition: color 0.2s ease;
+    }
+
+    .recent-item:hover .recent-title {
+      color: var(--accent);
+    }
+
+    .recent-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sidebar-archive-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .sidebar-archive-row:hover {
+      background-color: var(--code-bg);
+      padding-left: 12px;
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(160deg, var(--banner-bg) 0%, var(--banner-bg-2) 100%);
+      color: rgba(255, 255, 255, 0.9);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 13.5px;
+    }
+
+    /* Floating Right Controls */
+    .float-controls {
+      position: fixed;
+      right: 18px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 90;
+    }
+
+    .float-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .float-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .float-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    .spin {
+      animation: spin 4s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 860px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .navbar {
+        padding: 0 18px;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 60px;
+        right: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        background-color: var(--bg-card);
+        color: var(--text-main);
+        padding: 16px 22px;
+        border-radius: var(--radius);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+        display: none;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="navbar" id="navbar">
+    <a class="nav-brand" href="#/" id="navBrand">你的博客名称</a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="菜单">
+      <svg class="icon" viewBox="0 0 24 24" style="width:22px;height:22px">
+        <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/>
+      </svg>
+    </button>
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item">
+        <a href="#/" data-route="home">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+          首页
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#/archives/" data-route="archives">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 6H4V4h16v2zm-1 2v11a1 1 0 01-1 1H6a1 1 0 01-1-1V8h14zm-5 4h-4v2h4v-2z"/></svg>
+          归档
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#/categories/" data-route="categories">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
+          分类
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#/tags/" data-route="tags">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+          标签
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#/about/" data-route="about">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+          关于
+        </a>
+      </li>
+    </ul>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero" id="hero">
+    <h1 class="hero-title" id="heroTitle">你的博客名称</h1>
+    <p class="hero-subtitle" id="heroSubtitle">博客副标题</p>
+    <button class="scroll-down" id="scrollDown" aria-label="向下滚动">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+      </svg>
+    </button>
+  </section>
+
+  <!-- Main Content -->
+  <main class="layout" id="mainLayout">
+    <section class="content-area" id="contentArea"></section>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar">
+      <!-- Profile Card -->
+      <div class="card profile-card">
+        <div class="avatar-wrap">
+          <svg viewBox="0 0 120 120" width="74" height="74" aria-label="Butterfly Avatar">
+            <g fill="none" stroke="#1e75a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M60 60 C46 28, 12 22, 16 48 C19 64, 42 66, 60 60 Z"/>
+              <path d="M60 60 C74 28, 108 22, 104 48 C101 64, 78 66, 60 60 Z"/>
+              <path d="M60 60 C44 68, 22 86, 36 96 C48 104, 58 84, 60 60 Z"/>
+              <path d="M60 60 C76 68, 98 86, 84 96 C72 104, 62 84, 60 60 Z"/>
+              <line x1="60" y1="42" x2="60" y2="86"/>
+              <path d="M60 42 C56 32, 50 28, 46 26"/>
+              <path d="M60 42 C64 32, 70 28, 74 26"/>
+            </g>
+          </svg>
+        </div>
+        <div class="profile-name">你的名字</div>
+        <div class="profile-desc">博客描述</div>
+        <div class="profile-stats">
+          <div class="stat-item" onclick="location.hash='#/archives/'">
+            <div class="stat-label">文章</div>
+            <div class="stat-value">2</div>
+          </div>
+          <div class="stat-item" onclick="location.hash='#/tags/'">
+            <div class="stat-label">标签</div>
+            <div class="stat-value">0</div>
+          </div>
+          <div class="stat-item" onclick="location.hash='#/categories/'">
+            <div class="stat-label">分类</div>
+            <div class="stat-value">0</div>
+          </div>
+        </div>
+        <a class="follow-btn" href="https://github.com" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 015.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Follow Me
+        </a>
+      </div>
+
+      <!-- Announcement -->
+      <div class="card">
+        <div class="widget-title">
+          <svg class="icon horn" viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>
+          公告
+        </div>
+        <div class="announcement-text">This is my Blog</div>
+      </div>
+
+      <!-- Recent Posts -->
+      <div class="card">
+        <div class="widget-title">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 117 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0013 21a9 9 0 000-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+          最新文章
+        </div>
+        <div class="recent-item" onclick="location.hash='#/post/hello-world'">
+          <div class="recent-title">Hello World</div>
+          <div class="recent-date">2025-11-24</div>
+        </div>
+        <div class="recent-item" onclick="location.hash='#/post/my-first-post'">
+          <div class="recent-title">我的第一篇文章</div>
+          <div class="recent-date">2025-11-11</div>
+        </div>
+      </div>
+
+      <!-- Archive Widget -->
+      <div class="card">
+        <div class="widget-title">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 6H4V4h16v2zm-1 2v11a1 1 0 01-1 1H6a1 1 0 01-1-1V8h14zm-5 4h-4v2h4v-2z"/></svg>
+          归档
+        </div>
+        <div class="sidebar-archive-row" onclick="location.hash='#/archives/'">
+          <span>十一月 2025</span>
+          <span>2</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div>© 2025 - 2026 By 你的名字</div>
+    <div style="opacity:0.8;margin-top:4px;">https://你的用户名.github.io</div>
+  </footer>
+
+  <!-- Floating Controls -->
+  <div class="float-controls">
+    <button class="float-btn" id="themeBtn" title="切换深浅色模式" aria-label="切换深浅色模式">
+      <svg class="icon spin" viewBox="0 0 24 24">
+        <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.6-.22l-2.39.96a7.02 7.02 0 00-1.62-.94l-.36-2.54a.5.5 0 00-.49-.41h-3.84a.5.5 0 00-.49.41l-.36 2.54c-.58.23-1.13.55-1.62.94l-2.39-.96a.5.5 0 00-.6.22L2.71 8.84a.5.5 0 00.12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 00-.12.64l1.92 3.32c.14.24.43.34.6.22l2.39-.96c.49.39 1.04.71 1.62.94l.36 2.54c.04.24.25.41.49.41h3.84c.24 0 .45-.17.49-.41l.36-2.54c.58-.23 1.13-.55 1.62-.94l2.39.96c.17.12.46.02.6-.22l1.92-3.32a.5.5 0 00-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z"/>
+      </svg>
+    </button>
+    <button class="float-btn hidden" id="backTopBtn" title="返回顶部" aria-label="返回顶部">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const posts = [
+      {
+        slug: "hello-world",
+        title: "Hello World",
+        date: "2025-11-24",
+        excerpt: "Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.",
+        html: `
+          <p>Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.</p>
+          <h2>Quick Start</h2>
+          <p>Create a new post:</p>
+          <pre><code>$ hexo new "My New Post"</code></pre>
+          <p>Run server:</p>
+          <pre><code>$ hexo server</code></pre>
+          <p>Generate static files:</p>
+          <pre><code>$ hexo generate</code></pre>
+          <p>Deploy to remote sites:</p>
+          <pre><code>$ hexo deploy</code></pre>
+        `
+      },
+      {
+        slug: "my-first-post",
+        title: "我的第一篇文章",
+        date: "2025-11-11 12:06:00",
+        excerpt: "一级标题 二级标题 无序列表第一行 无序列表第二行 这是我的第一篇Hexo博客文章，用于测试博客功能是否正常。",
+        html: `
+          <h1>一级标题</h1>
+          <h2>二级标题</h2>
+          <ul>
+            <li>无序列表第一行</li>
+            <li>无序列表第二行</li>
+          </ul>
+          <p>这是我的第一篇Hexo博客文章，用于测试博客功能是否正常。</p>
+        `
+      }
+    ];
+
+    const calendarIcon = `<svg class="icon" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm0 16H5V8h14v11z"/></svg>`;
+
+    const contentArea = document.getElementById("contentArea");
+    const hero = document.getElementById("hero");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroSubtitle = document.getElementById("heroSubtitle");
+    const scrollDown = document.getElementById("scrollDown");
+    const navMenu = document.getElementById("navMenu");
+    const navbar = document.getElementById("navbar");
+    const backTopBtn = document.getElementById("backTopBtn");
+
+    function setActiveNav(route) {
+      document.querySelectorAll(".nav-item a").forEach(a => {
+        a.classList.toggle("active", a.dataset.route === route);
+      });
+    }
+
+    function renderHome() {
+      hero.classList.remove("compact");
+      heroTitle.textContent = "你的博客名称";
+      heroSubtitle.style.display = "block";
+      heroSubtitle.textContent = "博客副标题";
+      scrollDown.style.display = "block";
+      setActiveNav("home");
+
+      contentArea.innerHTML = posts.map(p => `
+        <article class="card post-card" onclick="location.hash='#/post/${p.slug}'">
+          <h2 class="post-title">${p.title}</h2>
+          <div class="post-meta">
+            <span>${calendarIcon} 发表于 ${p.date.slice(0, 10)}</span>
+          </div>
+          <p class="post-excerpt">${p.excerpt}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderPost(slug) {
+      const post = posts.find(p => p.slug === slug);
+      if (!post) {
+        renderHome();
+        return;
+      }
+      hero.classList.add("compact");
+      heroTitle.textContent = post.title;
+      heroSubtitle.style.display = "block";
+      heroSubtitle.textContent = `发表于 ${post.date}`;
+      scrollDown.style.display = "none";
+      setActiveNav("home");
+
+      contentArea.innerHTML = `
+        <article class="card article-body">
+          <a class="back-link" href="#/">← 返回首页</a>
+          ${post.html}
+        </article>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderAbout() {
+      hero.classList.add("compact");
+      heroTitle.textContent = "关于我";
+      heroSubtitle.style.display = "none";
+      scrollDown.style.display = "none";
+      setActiveNav("about");
+
+      contentArea.innerHTML = `
+        <div class="card article-body">
+          <p>这里是我的个人介绍页面……</p>
+          <div class="post-meta" style="margin-top:20px;border-top:1px dashed var(--border);padding-top:12px;">
+            <span>${calendarIcon} 更新于 2026-12-01 20:00:00</span>
+          </div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderArchives() {
+      hero.classList.add("compact");
+      heroTitle.textContent = "归档";
+      heroSubtitle.style.display = "none";
+      scrollDown.style.display = "none";
+      setActiveNav("archives");
+
+      contentArea.innerHTML = `
+        <div class="card">
+          <h2 class="section-heading">文章总览 - ${posts.length}</h2>
+          <ul class="archive-list">
+            <li class="archive-year">2025</li>
+            ${posts.map(p => `
+              <li class="archive-item" onclick="location.hash='#/post/${p.slug}'">
+                <span class="archive-date">${p.date.slice(0, 10)}</span>
+                <span class="archive-title">${p.title}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCategories() {
+      hero.classList.add("compact");
+      heroTitle.textContent = "分类";
+      heroSubtitle.style.display = "none";
+      scrollDown.style.display = "none";
+      setActiveNav("categories");
+
+      contentArea.innerHTML = `
+        <div class="card">
+          <h2 class="section-heading">分类 - 0</h2>
+          <p class="empty-tip">暂无分类。可以在文章 Front-matter 中添加 <code>categories:</code> 来归类文章。</p>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderTags() {
+      hero.classList.add("compact");
+      heroTitle.textContent = "标签";
+      heroSubtitle.style.display = "none";
+      scrollDown.style.display = "none";
+      setActiveNav("tags");
+
+      contentArea.innerHTML = `
+        <div class="card">
+          <h2 class="section-heading">标签 - 0</h2>
+          <p class="empty-tip">暂无标签。可以在文章 Front-matter 中添加 <code>tags:</code> 来标记文章。</p>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function router() {
+      navMenu.classList.remove("open");
+      const hash = location.hash || "#/";
+      if (hash.startsWith("#/post/")) {
+        renderPost(hash.replace("#/post/", ""));
+      } else if (hash.startsWith("#/about")) {
+        renderAbout();
+      } else if (hash.startsWith("#/archives")) {
+        renderArchives();
+      } else if (hash.startsWith("#/categories")) {
+        renderCategories();
+      } else if (hash.startsWith("#/tags")) {
+        renderTags();
+      } else {
+        renderHome();
+      }
+    }
+
+    window.addEventListener("hashchange", router);
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      navbar.classList.toggle("scrolled", y > 60);
+      backTopBtn.classList.toggle("hidden", y < 220);
+    });
+
+    scrollDown.addEventListener("click", () => {
+      document.getElementById("mainLayout").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("mobileToggle").addEventListener("click", () => {
+      navMenu.classList.toggle("open");
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+    });
+
+    backTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    router();
+  </script>
+<script>window.__CF$cv$params={r:'a6f888c50fc2604d',t:'MTc5ODIwODkyNw==',u:'01a2ad9ab7717219848d4d9745406eb8',ut:'CjguSZrd3hvCvYIIRqCY2VPW0wSnVcE_aBCuIxnSCoct6IrpVI1gQIjYikTj7d-f5G0YGSQE8czcDwjlnkNsBcGDTsZmfbK3MmCgwAFEVEGQVbeuwY3Stf45TW_GTgv_iTBlO45wQsAbuQnZ09qS-yIRwoQKfhlgMtLJeIyU2XHWYUwhU_HkneQSlzlWNVZGLQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a6f888c50fc2604d',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>
